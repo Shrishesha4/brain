@@ -1,0 +1,26 @@
+[tools]
+rust = { version = "stable", components = "clippy,rustfmt", profile = "minimal" }
+node = "lts"
+"npm:pnpm" = "latest"
+
+[tasks.test]
+description = "All Rust tests"
+run = "cargo test --workspace --features brain-core/ai"
+
+[tasks.check]
+description = "Lint the Rust code and check the window's types"
+run = '''
+cargo clippy --workspace --all-targets --features brain-core/ai
+cd app && pnpm -s check
+'''
+
+[tasks.build]
+description = "Build the service and the app, without installing them"
+run = '''
+cargo build --release -p brain
+cd app && pnpm -s tauri build
+'''
+
+[tasks.package]
+description = "Build the release package in build/, without installing it"
+run = "packaging/build.sh"

@@ -1,0 +1,20 @@
+[package]
+name = "brain-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+ai = ["dep:ureq", "dep:security-framework"]
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+regex = "1.13.2"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+security-framework = { version = "3.7.0", optional = true }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+ureq = { version = "3.6.1", features = ["json"], optional = true }

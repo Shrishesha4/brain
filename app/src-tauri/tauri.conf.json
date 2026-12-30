@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Brain",
+  "version": "0.1.0-alpha.1",
+  "identifier": "fyi.shesha.brain",
+  "build": { "frontendDist": "../dist", "devUrl": "http://localhost:5199", "beforeBuildCommand": "pnpm build" },
+  "app": {
+    "windows": [
+      { "title": "Brain", "width": 1180, "height": 780, "minWidth": 720, "minHeight": 480, "titleBarStyle": "Overlay", "hiddenTitle": true, "trafficLightPosition": { "x": 16, "y": 20 } }
+    ],
+    "security": { "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": { "active": true, "targets": ["app"], "category": "DeveloperTool", "icon": ["icons/icon.icns", "icons/icon.png"], "macOS": { "minimumSystemVersion": "13.0", "signingIdentity": "-" } }
+}

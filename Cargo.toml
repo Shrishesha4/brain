@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/cli", "app/src-tauri"]
+
+[workspace.package]
+version = "0.1.0-alpha.1"
+edition = "2024"
+publish = false
+license = "MIT"
+repository = "https://github.com/Shrishesha4/brain"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Searching and masking do nearly all the work, so these are built for speed instead of size.
+[profile.release.package]
+libsqlite3-sys.opt-level = 3
+regex-automata.opt-level = 3
+aho-corasick.opt-level = 3
+memchr.opt-level = 3

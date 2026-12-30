@@ -1,0 +1,12 @@
+[package]
+name = "brain"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+brain-core = { path = "../core" }
+notify = "9.0.1"
+serde_json = "1.0.157"

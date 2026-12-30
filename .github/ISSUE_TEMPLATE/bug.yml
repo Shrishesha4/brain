@@ -1,0 +1,35 @@
+name: Something doesn't work
+description: Report a bug in Brain
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Take out private names, notes and keys before you paste anything. Everyone can see an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes:
+      label: How can it be repeated?
+    validations: { required: true }
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options: [Agents, Search, Notes, Storage and clean-up, AI, Installing, Something else]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From `brain --version`
+    validations: { required: true }
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS version
+      placeholder: MacBook Air M2, macOS 15.4
+    validations: { required: true }
