@@ -46,3 +46,4 @@ The tests do this too. Please keep it that way, above all for anything that dele
    install commands in `README.md`.
 2. Run `mise run package`.
 3. Tag the commit `v<version>` and attach the zip to a GitHub release. Mark alphas and betas as pre-releases.
+4. Run `packaging/homebrew.sh <folder of the Homebrew tap>`, look at what changed there, and push it.

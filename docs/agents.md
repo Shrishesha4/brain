@@ -3,14 +3,18 @@
 Brain speaks [MCP](https://modelcontextprotocol.io) over standard input and output. Each agent starts its own small
 `brain mcp`, so there is no port and no password.
 
-    claude mcp add --scope user brain -- ~/.local/bin/brain mcp
-    codex mcp add brain -- ~/.local/bin/brain mcp
+With Homebrew, the program is `/opt/homebrew/bin/brain`:
 
-For any other agent, add a server that runs the command `~/.local/bin/brain` with the argument `mcp`. Many of them use a
-file like this, and need the full path:
+    claude mcp add --scope user brain -- /opt/homebrew/bin/brain mcp
+    codex mcp add brain -- /opt/homebrew/bin/brain mcp
+
+If you installed it with `install.sh`, it is `~/.local/bin/brain` instead.
+
+For any other agent, add a server that runs that command with the argument `mcp`. Many of them use a file like this, and need
+the full path:
 
 ```json
-{ "mcpServers": { "brain": { "command": "/Users/you/.local/bin/brain", "args": ["mcp"] } } }
+{ "mcpServers": { "brain": { "command": "/opt/homebrew/bin/brain", "args": ["mcp"] } } }
 ```
 
 Agents that were already open must be restarted.

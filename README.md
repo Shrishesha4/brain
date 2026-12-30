@@ -31,6 +31,29 @@ in one place. Agents read a project's state when they start and leave a handoff 
 
 You need a Mac with Apple silicon. It is built for macOS 13 and newer, but so far only tested on macOS 27.
 
+With [Homebrew](https://brew.sh), this installs the `brain` command and the app, and starts the service, now and at every login:
+
+    brew install shrishesha4/tap/brain shrishesha4/tap/brain-app
+    brew services start shrishesha4/tap/brain
+
+Brain isn't notarized, so Apple hasn't checked it. If macOS stops the app the first time, allow it in System Settings →
+Privacy & Security → Open Anyway.
+
+Then tell it where your projects are, unless they are in `~/dev/work` and `~/dev/personal`, and restart the service:
+
+    brain folders work ~/code/acme
+    brain folders personal ~/code/mine
+    brew services restart shrishesha4/tap/brain
+
+And connect your agents:
+
+    claude mcp add --scope user brain -- "$(brew --prefix)/bin/brain" mcp
+    codex mcp add brain -- "$(brew --prefix)/bin/brain" mcp
+
+[Connecting agents](docs/agents.md) has the rest, with a few lines for your `CLAUDE.md` or `AGENTS.md`.
+
+### Without Homebrew
+
     cd ~/Downloads
     curl -LO https://github.com/Shrishesha4/brain/releases/download/v0.1.0-alpha.1/brain-0.1.0-alpha.1-macos-arm64.zip
     ditto -x -k brain-0.1.0-alpha.1-macos-arm64.zip . && cd brain-0.1.0-alpha.1-macos-arm64
@@ -39,20 +62,11 @@ You need a Mac with Apple silicon. It is built for macOS 13 and newer, but so fa
 This puts `brain` in `~/.local/bin`, the app in `~/Applications`, and starts the service, which also starts at login. It
 needs no administrator rights. `./install.sh --remove` takes it off again and leaves your notes alone.
 
-Brain isn't notarized, so Apple hasn't checked it. If you download it with a browser, macOS marks it and the installer tells
-you what to do. You can also [build it yourself](CONTRIBUTING.md#build).
+If you download it with a browser, macOS marks it and the installer tells you what to do. In the commands above, `brain` is
+then `~/.local/bin/brain`, and the installer prints the ones for your agents.
 
-Then tell it where your projects are, unless they are in `~/dev/work` and `~/dev/personal`:
-
-    ~/.local/bin/brain folders work ~/code/acme
-    ~/.local/bin/brain folders personal ~/code/mine
-
-And connect your agents:
-
-    claude mcp add --scope user brain -- ~/.local/bin/brain mcp
-    codex mcp add brain -- ~/.local/bin/brain mcp
-
-[Connecting agents](docs/agents.md) has the rest, with a few lines for your `CLAUDE.md` or `AGENTS.md`.
+Use one way or the other. To change to Homebrew, run `./install.sh --remove` first, and connect your agents again. You can also
+[build it yourself](CONTRIBUTING.md#build).
 
 ## From a terminal
 
